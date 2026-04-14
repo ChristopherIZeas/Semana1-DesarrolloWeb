@@ -1,0 +1,119 @@
+:root {
+    --primary: #2563eb;
+    --success: #27ae60;
+    --dark: #1e293b;
+    --light: #f8fafc;
+    --danger: #e74c3c;
+}
+
+body { 
+    font-family: 'Segoe UI', sans-serif; 
+    margin: 0; 
+    background: var(--light); 
+    overflow-x: hidden; 
+}
+
+header {
+    background: var(--dark); color: white;
+    padding: 1rem 5%; display: flex;
+    justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.cart-icon { cursor: pointer; font-size: 1.5rem; position: relative; }
+
+#cart-count {
+    background: var(--danger); color: white; font-size: 0.8rem;
+    padding: 2px 6px; border-radius: 50%; position: absolute; top: -5px; right: -10px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px; padding: 2rem 5%;
+}
+
+.card {
+    background: white; border-radius: 12px; padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;
+    transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img { 
+    max-width: 100%; border-radius: 8px; 
+    height: 180px; object-fit: cover; margin-bottom: 15px; 
+}
+
+.btn-add {
+    background: var(--primary); color: white; border: none;
+    padding: 10px 20px; border-radius: 6px; cursor: pointer; width: 100%;
+}
+
+/* Carrito Lateral */
+#shopping-cart {
+    position: fixed; right: 0; top: 0; width: 320px; height: 100%;
+    background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    padding: 25px; transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 200;
+    display: flex; flex-direction: column;
+}
+
+.cart-hidden { transform: translateX(100%); }
+
+.cart-items-container { flex-grow: 1; overflow-y: auto; margin-top: 20px; }
+
+.cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #eee; padding: 12px 0;
+}
+
+.btn-checkout { 
+    background: var(--success); color: white; border: none; 
+    padding: 15px; width: 100%; border-radius: 8px; 
+    cursor: pointer; margin-top: 10px; font-weight: bold; 
+}
+
+.btn-close { 
+    background: #666; color: white; border: none; 
+    padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; 
+}
+
+/* Modal Pasarela */
+#payment-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); display: flex; justify-content: center;
+    align-items: center; z-index: 1000;
+}
+
+.modal-hidden { visibility: hidden; opacity: 0; }
+
+.modal-content { 
+    background: white; padding: 35px; border-radius: 20px; 
+    width: 90%; max-width: 400px; text-align: center; 
+}
+
+.modal-content input { 
+    width: 100%; padding: 12px; margin: 8px 0; 
+    border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; 
+}
+
+.row { display: flex; justify-content: space-between; }
+.hidden { display: none; }
+
+/* Animación Checkmark */
+.checkmark-circle {
+    width: 80px; height: 80px; border: 4px solid var(--success);
+    border-radius: 50%; display: inline-block; position: relative;
+    margin-bottom: 20px; animation: scale 0.4s ease-in-out;
+}
+
+.checkmark.draw:after {
+    animation: checkmark 0.8s ease; transform: scaleX(-1) rotate(135deg);
+    height: 40px; width: 20px; border-right: 4px solid var(--success);
+    border-top: 4px solid var(--success); content: ''; position: absolute; left: 18px; top: 38px;
+}
+
+@keyframes checkmark { 0% {height: 0; width: 0;} 20% {height: 0; width: 20px;} 40% {height: 40px; width: 20px;} }
+@keyframes scale { 0% {transform: scale(0);} 100% {transform: scale(1);} }

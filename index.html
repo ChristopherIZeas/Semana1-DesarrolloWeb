@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore | E-commerce Organizado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>TechStore</h1>
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <main id="product-grid" class="container">
+        </main>
+
+    <aside id="shopping-cart" class="cart-hidden">
+        <h2>Tu Carrito</h2>
+        <div id="cart-items" class="cart-items-container"></div>
+        <div class="cart-total">
+            <strong>Total: $<span id="total-price">0</span></strong>
+        </div>
+        <button class="btn-checkout" onclick="openPaymentModal()">Finalizar Compra</button>
+        <button class="btn-close" onclick="toggleCart()">Continuar comprando</button>
+    </aside>
+
+    <div id="payment-modal" class="modal-hidden">
+        <div class="modal-content">
+            <div id="payment-form">
+                <h2>Pago Seguro</h2>
+                <p>Monto a pagar: <strong>$<span id="modal-total">0</span></strong></p>
+                <input type="text" placeholder="Titular de la tarjeta">
+                <input type="text" placeholder="Número de tarjeta (16 dígitos)" maxlength="16">
+                <div class="row">
+                    <input type="text" placeholder="MM/AA" style="width: 48%;">
+                    <input type="password" placeholder="CVC" style="width: 48%;">
+                </div>
+                <button class="btn-checkout" style="margin-top: 20px;" onclick="processPayment()">Confirmar Pago</button>
+                <button class="btn-close" onclick="closeModal()">Cancelar</button>
+            </div>
+
+            <div id="success-animation" class="hidden">
+                <div class="checkmark-circle">
+                    <div class="checkmark draw"></div>
+                </div>
+                <h3>¡Compra Exitosa!</h3>
+                <p>Hemos recibido tu pago correctamente.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
